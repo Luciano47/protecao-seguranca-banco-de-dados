@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proteção — anti SQL Injection</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}
+input,button{font-size:1rem;padding:.6rem;border-radius:.5rem;border:1px solid #334155}
+input{width:65%;background:#1e293b;color:#e2e8f0}button{background:#16a34a;color:#fff;cursor:pointer}
+pre{background:#1e293b;padding:1rem;border-radius:.5rem;white-space:pre-wrap}</style></head>
+<body><h1>🛡️ Proteção — anti SQL Injection</h1>
+<p>Consulta parametrizada: o valor é tratado como <b>dado</b>, nunca como comando SQL.
+Tente buscar <code>12345678900</code> e depois o ataque <code>12345678900' OR '1'='1</code>.</p>
+<input id="doc" value="12345678900' OR '1'='1"> <button onclick="buscar()">Buscar</button>
+<pre id="saida">Resultado aparece aqui.</pre>
+<script>
+const documentos = {'12345678900':'Luciano','98765432100':'Maria'};
+function buscar(){
+  const numero = document.getElementById('doc').value;
+  // Equivale ao placeholder ? / :doc / $1: comparacao exata do valor
+  const nome = documentos[numero];
+  document.getElementById('saida').textContent = nome
+    ? '✅ Encontrado: ' + numero + ' - ' + nome
+    : '🛡️ Nenhum documento. Ataque bloqueado: o valor foi tratado como dado.';
+}
+</script></body></html>
